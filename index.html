@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تحديث مركز العمليات الصحة</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Intro -->
+  <div id="intro" class="intro">
+    <div class="intro-bg"></div>
+    <div class="intro-card">
+      <img id="introLogo" class="intro-logo" src="./assets/logo-left.png" alt="Logo" />
+      <div class="intro-text">
+        <div class="intro-title">تحديث مركز العمليات للصحة</div>
+        <div class="intro-sub">مستشفى ريسبكت</div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand" id="brandLeft"></div>
+    <h1 class="title">تحديث مركز العمليات للصحة</h1>
+    <div class="brand" id="brandRight"></div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>النتيجة النهائية</h2>
+        <div class="head-actions">
+          <button id="copyBtn" class="btn btn-primary">نسخ للحافظة</button>
+          <button id="clearAllBtn" class="btn btn-ghost">مسح الكل</button>
+        </div>
+      </div>
+
+      <textarea id="finalText" class="final" readonly placeholder="ستظهر النتيجة هنا..."></textarea>
+      <div class="hint">المستلم لا يُحسب ضمن عدد الميدان تلقائيًا.</div>
+    </section>
+
+    <section class="panel">
+      <div class="grid two">
+        <div class="field">
+          <label>المستلم — الاسم</label>
+          <input id="receiverName" type="text" placeholder="مثال: محمد تبر" />
+        </div>
+        <div class="field">
+          <label>المستلم — الكود</label>
+          <input id="receiverCode" type="text" placeholder="مثال: D1" />
+        </div>
+
+        <div class="field">
+          <label>النائب — الاسم</label>
+          <input id="deputyName" type="text" placeholder="مثال: شيرو هاروتو" />
+        </div>
+        <div class="field">
+          <label>النائب — الكود</label>
+          <input id="deputyCode" type="text" placeholder="مثال: D2" />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="panel-head">
+        <h2>إدخال من صورة</h2>
+        <div class="head-actions">
+          <button id="pickBtn" class="btn btn-secondary">اختيار صورة</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap" aria-hidden="true">
+        <div class="progress-top">
+          <span class="progress-label">التقدم</span>
+          <span class="progress-value" id="progressText">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0">
+        <div class="dz-title">اضغط هنا ثم الصق الصورة بـ CTRL + V</div>
+        <div class="dz-sub">أو اسحب صورة هنا — سيتم الاستخراج تلقائيًا بدون زر تشغيل.</div>
+        <input id="imageInput" type="file" accept="image/*" hidden />
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="panel-head">
+        <h2>القائمة (الكود/الاسم/الموقع)</h2>
+        <div class="head-actions">
+          <button id="addRowBtn" class="btn btn-primary">إضافة سطر جديد</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:140px">الكود</th>
+              <th>الاسم</th>
+              <th style="width:170px">الموقع</th>
+              <th style="width:150px">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="rowsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>الملاحظات</h2>
+      </div>
+      <textarea id="notes" class="notes" rows="3">تحديث</textarea>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">إضافة سطر</h3>
+        <button id="modalClose" class="icon-btn" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="grid two">
+          <div class="field">
+            <label>الكود</label>
+            <input id="mCode" type="text" placeholder="DA2 (أو الصق: DA2 وليد حرب)" />
+          </div>
+          <div class="field">
+            <label>الموقع</label>
+            <select id="mLoc">
+              <option value="لوس">لوس</option>
+              <option value="ساندي">ساندي</option>
+              <option value="بوليتو">بوليتو</option>
+              <option value="خارج الخدمة">خارج الخدمة</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label>الاسم</label>
+            <input id="mName" type="text" placeholder="اسم عربي (أو الصق: وليد حرب DA2)" />
+          </div>
+        </div>
+
+        <div class="modal-hint">
+          إذا لصقت سطر كامل مثل: <b>DA2 وليد حرب</b> راح يتوزع تلقائيًا (الكود/الاسم).
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modalDelete" class="btn btn-danger hidden">حذف</button>
+        <button id="modalSave" class="btn btn-primary">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
